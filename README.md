@@ -5,7 +5,7 @@ A living ASCII portrait rendered live on `<canvas>`. No frameworks, no build ste
 - **Materializes on load** — characters fall into place top-to-bottom over about two seconds.
 - **Hair sways** — flowing strands animate in soft, grouped waves, not random noise.
 - **Breathes** — a faint brightness pulse keeps the face from feeling static.
-- **Glasses glint** — a light sweep periodically crosses the lenses.
+- **Eye catchlight** — a soft twinkle pulses in the eye every few seconds.
 - **Reacts to you** — move your mouse (or touch the screen) and nearby characters brighten and gently push away; click or tap sends a ripple of light across the whole portrait.
 
 Pure black & white, monochrome — no color anywhere.
@@ -22,7 +22,7 @@ python3 -m http.server 8000
 
 - `index.html` — page shell
 - `style.css` — layout and palette
-- `data.js` — the portrait: a grid of characters, brightness, and per-region metadata (hair / face / glasses)
+- `data.js` — the portrait: a grid of characters, brightness, and per-region metadata (hair / face / eye)
 - `app.js` — the animation engine and interaction logic
 
 ## Regenerating the portrait data

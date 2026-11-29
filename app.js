@@ -6,7 +6,7 @@
   const ctx = canvas.getContext("2d", { alpha: false });
   const hint = document.getElementById("hint");
 
-  const R_HAIR = 0, R_FACE = 1, R_GLASSES = 2;
+  const R_HAIR = 0, R_FACE = 1, R_EYE = 2;
 
   const COLS = DATA.cols;
   const ROWS = DATA.rows;
@@ -33,7 +33,7 @@
   const offX = new Float32Array(N);
   const offY = new Float32Array(N);
 
-  let glassesColMin = Infinity, glassesColMax = -Infinity;
+  let eyeCx = 0, eyeCy = 0, eyeN = 0;
 
   function hash01(n) {
     const s = Math.sin(n * 127.1 + 311.7) * 43758.5453123;
@@ -45,9 +45,8 @@
     col[i] = c[0]; row[i] = c[1]; charIdx[i] = c[2]; baseLum[i] = c[3];
     region[i] = c[4]; hairWeight[i] = c[5] / 100; strand[i] = c[6];
 
-    if (region[i] === R_GLASSES) {
-      if (c[0] < glassesColMin) glassesColMin = c[0];
-      if (c[0] > glassesColMax) glassesColMax = c[0];
+    if (region[i] === R_EYE) {
+      eyeCx += c[0]; eyeCy += c[1]; eyeN++;
     }
 
     seedA[i] = hash01(i * 1.13 + row[i] * 7.3);
@@ -59,7 +58,7 @@
     lockT[i] = Math.max(0.08, targetT);
     spawnT[i] = Math.max(0, lockT[i] - (0.5 + seedB[i] * 0.5));
   }
-  const glassesSpan = Math.max(1, glassesColMax - glassesColMin);
+  if (eyeN > 0) { eyeCx /= eyeN; eyeCy /= eyeN; }
   const INTRO_END = reduceMotion ? 0 : 1.9;
 
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
@@ -191,7 +190,10 @@
 
     const t = elapsed;
     const breathe = reduceMotion ? 1 : 1 + 0.035 * Math.sin(t * 0.5);
-    const glintPos = ((t * 0.3) % 1.7) - 0.35;
+    // eye catchlight: a soft twinkle that pulses every few seconds, with an
+    // occasional quick double-blink of brightness so it reads as alive, not mechanical
+    const twinkleCycle = t % 4.2;
+    const twinkle = Math.pow(Math.max(0, Math.sin(twinkleCycle * 1.5)), 6);
 
     for (let i = 0; i < N; i++) {
       const reg = region[i];
@@ -219,10 +221,8 @@
           py += Math.cos(t * 0.4 + phase * 1.3) * hairWeight[i] * layout.cellH * 0.32;
         } else if (reg === R_FACE) {
           lum = clamp(lum * breathe, 0, 255);
-        } else if (reg === R_GLASSES) {
-          const u = (col[i] - glassesColMin) / glassesSpan;
-          const d = Math.abs(u - glintPos);
-          if (d < 0.16) lum = clamp(lum + (1 - d / 0.16) * 170, 0, 255);
+        } else if (reg === R_EYE) {
+          lum = clamp(lum + twinkle * 150, 0, 255);
         }
       }
 
