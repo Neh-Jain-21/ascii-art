@@ -1,7 +1,7 @@
 :root {
-  --bg: #07080a;
-  --label: #7c8c82;
-  --label-dim: #3f4944;
+  --bg: #080808;
+  --label: #c9c9c9;
+  --label-dim: #4a4a4a;
 }
 
 * { box-sizing: border-box; }

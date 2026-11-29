@@ -19,10 +19,10 @@
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  // palette — dim phosphor resting state, bright spring-green under light
-  const DIM = [58, 70, 63];
-  const MID = [120, 150, 134];
-  const HOT = [141, 255, 196];
+  // palette — pure black & white, halftone/engraving feel
+  const DIM = [46, 46, 46];
+  const MID = [182, 182, 182];
+  const HOT = [255, 255, 255];
 
   function lerp(a, b, t) { return a + (b - a) * t; }
   function mix(c1, c2, t) {
@@ -165,8 +165,8 @@
     // ambient glow behind the pointer, cheap single gradient fill
     if (activity > 0.02) {
       const g = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, layout.radius * 1.6);
-      g.addColorStop(0, `rgba(141,255,196,${0.10 * activity})`);
-      g.addColorStop(1, "rgba(141,255,196,0)");
+      g.addColorStop(0, `rgba(255,255,255,${0.09 * activity})`);
+      g.addColorStop(1, "rgba(255,255,255,0)");
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, W, H);
     }
